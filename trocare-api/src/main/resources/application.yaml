@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: trocare-api
+
+  datasource:
+    url: jdbc:postgresql://aws-1-ap-southeast-2.pooler.supabase.com:5432/postgres?sslmode=require
+    username: postgres.eduxwxbajwtwcnidzmhz
+    password: Lkltk@123$%
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      idle-timeout: 30000
+      max-lifetime: 120000
+      keepalive-time: 30000
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+trocare:
+  payment:
+    bank:
+      bin: "970418"
+      account-number: "8865145208"
+      account-name: "LUU KHANH LINH"
+    webhook:
+      secret: "trocare-webhook-secret"
+  payos:
+    client-id: "4850dbf8-5b02-4d10-b231-ab56add202b7"
+    api-key: "1c2defab-8fa1-422e-83ef-42f544830c1e"
+    checksum-key: "e849dd45bd6ee6c2559b454cb8179a398e65d1b1d8867b82c514bbbeac28a9d7"
+    api-url: "https://api-merchant.payos.vn"
+    return-url: "http://localhost:5173/payments"
+    cancel-url: "http://localhost:5173/payments"
