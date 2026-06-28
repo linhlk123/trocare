@@ -1,0 +1,100 @@
+/* src/components/layout/layout.css */
+
+/* Nền tổng thể của toàn bộ App */
+.app-layout {
+  background-color: #f0f4f7 !important;
+  min-height: 100vh;
+}
+
+/* Tùy chỉnh Sidebar chính (màu xanh) */
+.custom-sider {
+  background-color: #42b87a !important; /* Màu xanh lá chủ đạo */
+  margin: 16px 0 16px 16px; /* Hiệu ứng sidebar nổi bật (floating) */
+  border-radius: 24px; /* Bo tròn sidebar giống ảnh */
+  overflow: visible !important;
+  box-shadow: 4px 10px 20px rgba(66, 184, 122, 0.2);
+}
+
+/* Ẩn background mặc định của header AntD */
+.custom-header {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 0 32px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Tùy chỉnh Menu Ant Design */
+.custom-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  padding-left: 12px !important; /* Đẩy menu vào trong một chút */
+  margin-top: 24px;
+}
+
+/* Trạng thái bình thường của các nút trong Navbar */
+.custom-menu .ant-menu-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 24px 0 0 24px !important; /* Chỉ bo tròn bên trái */
+  width: 100% !important;
+  margin: 8px 0 !important;
+  transition: all 0.3s;
+}
+
+/* Hover vào nút chưa active */
+.custom-menu .ant-menu-item:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Trạng thái ACTIVE (Quan trọng nhất) */
+.custom-menu .ant-menu-item-selected {
+  background-color: #f0f4f7 !important; /* Trùng với màu nền content */
+  color: #42b87a !important; /* Chữ màu xanh */
+  font-weight: 600;
+  position: relative;
+}
+
+/* Tạo đường cong lõm ở phía TRÊN nút active */
+.custom-menu .ant-menu-item-selected::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -24px;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border-bottom-right-radius: 20px;
+  box-shadow: 10px 10px 0 10px #f0f4f7;
+  pointer-events: none;
+}
+
+/* Tạo đường cong lõm ở phía DƯỚI nút active */
+.custom-menu .ant-menu-item-selected::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -24px;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border-top-right-radius: 20px;
+  box-shadow: 10px -10px 0 10px #f0f4f7;
+  pointer-events: none;
+}
+
+/* Giao diện cho panel bên phải (Profile/Stats) */
+.right-panel {
+  background-color: #eef8f2;
+  border-radius: 24px;
+  margin: 16px 16px 16px 0;
+  padding: 24px;
+  height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+/* Ẩn thanh cuộn ngang của Layout giữa để giao lại quyền cuộn cho Table */
+.ant-layout-content {
+  overflow-x: hidden !important;
+}
